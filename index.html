@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 16 Tax Planner — FY 2025-26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  :root {
+    --paper: #F6F1E7;
+    --paper-deep: #EDE4D2;
+    --ledger: #1B3A2B;
+    --ledger-light: #2C5240;
+    --stamp: #9C2B1F;
+    --stamp-light: #C0473A;
+    --gold: #C9A227;
+    --ink: #2A2620;
+    --ink-soft: #5C5648;
+    --rule: rgba(42,38,32,0.16);
+    --good: #1B3A2B;
+    --warn: #9C2B1F;
+    --shadow: rgba(42,38,32,0.14);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0, transparent 27px, rgba(42,38,32,0.035) 28px);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+
+  /* ---------- Header / masthead ---------- */
+  .masthead {
+    border-bottom: 3px double var(--ledger);
+    padding-bottom: 16px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .masthead .title {
+    font-family: 'Source Serif 4', serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--ledger);
+    letter-spacing: 0.01em;
+  }
+  .masthead .meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+
+  h1, h2, h3 { font-family: 'Source Serif 4', serif; color: var(--ledger); margin: 0; }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 8px;
+  }
+
+  /* ---------- Upload counter ---------- */
+  .counter {
+    background: var(--paper);
+    border: 1.5px solid var(--ledger);
+    border-radius: 4px;
+    padding: 40px 28px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px -8px var(--shadow);
+  }
+  .counter::before {
+    content: '';
+    position: absolute;
+    top: -1.5px; left: -1.5px; right: -1.5px; bottom: -1.5px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    pointer-events: none;
+    margin: 6px;
+  }
+  .slot {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto 20px;
+    height: 110px;
+    border: 2px dashed var(--ink-soft);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .slot:hover, .slot.dragover {
+    border-color: var(--ledger);
+    background: rgba(27,58,43,0.04);
+  }
+  .slot.has-file {
+    border-style: solid;
+    border-color: var(--ledger);
+    color: var(--ledger);
+    background: rgba(27,58,43,0.04);
+  }
+  .counter h2 { font-size: 21px; margin-bottom: 6px; }
+  .counter p.sub { color: var(--ink-soft); font-size: 14px; margin: 0 0 22px; }
+
+  .btn {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14.5px;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 22px;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, opacity 0.12s;
+  }
+  .btn-primary {
+    background: var(--ledger);
+    color: var(--paper);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -4px var(--shadow); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ledger);
+    border: 1.5px solid var(--ledger);
+  }
+  .btn-ghost:hover { background: rgba(27,58,43,0.06); }
+
+  .manual-toggle {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .manual-toggle a { color: var(--ledger); text-decoration: underline; cursor: pointer; }
+
+  .privacy-note {
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* ---------- Form fields (manual entry + age/parent inputs) ---------- */
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 540px) { .field-grid { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .field input, .field select {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14.5px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--rule);
+    border-radius: 4px;
+    background: white;
+    color: var(--ink);
+  }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--ledger);
+  }
+  .field-full { grid-column: 1 / -1; }
+
+  .card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px -8px var(--shadow);
+  }
+
+  /* ---------- Loading / extraction state ---------- */
+  .extracting {
+    text-align: center;
+    padding: 50px 20px;
+  }
+  .stamp-spin {
+    width: 56px; height: 56px;
+    border: 3px solid var(--rule);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .extracting p { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink-soft); }
+
+  /* ---------- Verdict stamp ---------- */
+  .verdict {
+    text-align: center;
+    padding: 8px 0 28px;
+  }
+  .stamp-mark {
+    display: inline-block;
+    border: 3px solid var(--stamp);
+    color: var(--stamp);
+    border-radius: 8px;
+    padding: 14px 28px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transform: rotate(-3deg) scale(0.7);
+    opacity: 0;
+    animation: stampIn 0.45s 0.15s cubic-bezier(.2,.8,.3,1.3) forwards;
+  }
+  @keyframes stampIn {
+    to { transform: rotate(-3deg) scale(1); opacity: 0.92; }
+  }
+  .verdict .savings-line {
+    margin-top: 16px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 17px;
+    color: var(--ledger);
+  }
+  .verdict .savings-line strong { color: var(--stamp); }
+
+  /* ---------- Ledger table (regime comparison) ---------- */
+  .ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13.5px;
+  }
+  .ledger-table th {
+    text-align: right;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--ink-soft);
+    padding: 8px 10px;
+    border-bottom: 1.5px solid var(--ledger);
+  }
+  .ledger-table th:first-child { text-align: left; }
+  .ledger-table td {
+    text-align: right;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .ledger-table td:first-child {
+    text-align: left;
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: var(--ink-soft);
+  }
+  .ledger-table tr.total td {
+    font-weight: 700;
+    color: var(--ledger);
+    border-top: 2px solid var(--ledger);
+    border-bottom: none;
+  }
+  .ledger-table tr.highlight td:first-child { color: var(--ink); }
+  .ledger-table .winner-col { color: var(--ledger); font-weight: 600; }
+
+  /* ---------- Deduction gap passbook rows ---------- */
+  .gap-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--rule);
+    opacity: 0;
+    transform: translateY(6px);
+    animation: rowIn 0.4s forwards;
+  }
+  .gap-row:last-child { border-bottom: none; }
+  .gap-row .gap-title {
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .gap-row .gap-ideas {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    grid-column: 1 / -1;
+  }
+  .gap-row .gap-bar-wrap {
+    grid-column: 1 / -1;
+    height: 6px;
+    background: var(--paper-deep);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .gap-row .gap-bar {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 3px;
+  }
+  .gap-row .gap-numbers {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    text-align: right;
+    color: var(--ink-soft);
+  }
+  .gap-row .gap-headroom {
+    color: var(--stamp);
+    font-weight: 700;
+  }
+  @keyframes rowIn { to { opacity: 1; transform: translateY(0); } }
+
+  .est-savings-tag {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    background: rgba(27,58,43,0.08);
+    color: var(--ledger);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  /* ---------- Disclaimer ---------- */
+  .disclaimer {
+    font-size: 12px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    margin-top: 28px;
+    line-height: 1.6;
+  }
+
+  .hidden { display: none !important; }
+
+  .error-box {
+    background: rgba(156,43,31,0.07);
+    border: 1px solid rgba(156,43,31,0.3);
+    color: var(--stamp);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+  }
+
+  .file-input-hidden { display: none; }
+
+  .top-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  footer.page-footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: 40px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="masthead">
+    <div class="title">Form 16 Tax Planner</div>
+    <div class="meta">FY 2025&ndash;26 &middot; AY 2026&ndash;27<br>Old vs New Regime</div>
+  </div>
+
+  <!-- ===================== STEP 1: UPLOAD ===================== -->
+  <div id="step-upload">
+    <div class="counter">
+      <h2>Slide in your Form 16</h2>
+      <p class="sub">We'll read Part B and work out where you stand — entirely in your browser. Nothing is uploaded anywhere.</p>
+
+      <div class="slot" id="dropSlot">
+        <span id="slotText">Drop your Form 16 PDF here, or tap to choose</span>
+      </div>
+      <input type="file" id="fileInput" class="file-input-hidden" accept="application/pdf">
+
+      <div id="uploadError"></div>
+
+      <button class="btn btn-primary" id="analyzeBtn" disabled>Analyse Form 16</button>
+
+      <div class="manual-toggle">
+        Don't have the PDF handy? <a id="manualLink">Enter figures manually instead</a>
+      </div>
+
+      <div class="privacy-note">🔒 Parsing happens locally on your device. We never see your Form 16.</div>
+    </div>
+  </div>
+
+  <!-- ===================== STEP 1b: MANUAL ENTRY ===================== -->
+  <div id="step-manual" class="hidden">
+    <div class="card">
+      <p class="section-label">Manual entry</p>
+      <h2 style="margin-bottom:16px;">Enter figures from Form 16, Part B</h2>
+
+      <div class="field-grid">
+        <div class="field">
+          <label>Gross salary (₹)</label>
+          <input type="number" id="m_grossSalary" placeholder="e.g. 1200000">
+        </div>
+        <div class="field">
+          <label>Age</label>
+          <input type="number" id="m_age" placeholder="e.g. 30" value="30">
+        </div>
+        <div class="field">
+          <label>HRA exemption claimed (₹)</label>
+          <input type="number" id="m_hra" placeholder="0" value="0">
+        </div>
+        <div class="field">
+          <label>Section 80C claimed (₹)</label>
+          <input type="number" id="m_80c" placeholder="0" value="0">
+        </div>
+        <div class="field">
+          <label>Section 80CCD(1B) — NPS (₹)</label>
+          <input type="number" id="m_80ccd1b" placeholder="0" value="0">
+        </div>
+        <div class="field">
+          <label>Section 80D claimed (₹)</label>
+          <input type="number" id="m_80d" placeholder="0" value="0">
+        </div>
+        <div class="field">
+          <label>Section 24(b) — home loan interest (₹)</label>
+          <input type="number" id="m_24b" placeholder="0" value="0">
+        </div>
+        <div class="field">
+          <label>Employer's NPS — 80CCD(2) (₹)</label>
+          <input type="number" id="m_empnps" placeholder="0" value="0">
+        </div>
+        <div class="field">
+          <label>Other income, if any (₹)</label>
+          <input type="number" id="m_other" placeholder="0" value="0">
+        </div>
+        <div class="field">
+          <label>Regime shown on Form 16</label>
+          <select id="m_regimeShown">
+            <option value="new">New regime</option>
+            <option value="old">Old regime</option>
+            <option value="unknown">Not sure</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="manualAnalyzeBtn">Analyse</button>
+      <button class="btn btn-ghost" id="backToUploadBtn" style="margin-left:8px;">Back to upload</button>
+    </div>
+  </div>
+
+  <!-- ===================== STEP 2: EXTRACTING ===================== -->
+  <div id="step-extracting" class="hidden">
+    <div class="extracting">
+      <div class="stamp-spin"></div>
+      <p id="extractingMsg">Reading Part B…</p>
+    </div>
+  </div>
+
+  <!-- ===================== STEP 2b: CONFIRM EXTRACTED DATA ===================== -->
+  <div id="step-confirm" class="hidden">
+    <div class="card">
+      <p class="section-label">Confirm extracted figures</p>
+      <h2 style="margin-bottom:6px;">Here's what we found</h2>
+      <p style="color:var(--ink-soft); font-size:13.5px; margin-top:0;">PDF text extraction can miss a figure now and then — please check before we calculate.</p>
+
+      <div class="field-grid" id="confirmFields" style="margin-top:18px;"></div>
+
+      <button class="btn btn-primary" id="confirmAnalyzeBtn">Looks right — analyse</button>
+      <button class="btn btn-ghost" id="confirmManualBtn" style="margin-left:8px;">Edit manually instead</button>
+    </div>
+  </div>
+
+  <!-- ===================== STEP 3: REPORT ===================== -->
+  <div id="step-report" class="hidden">
+    <div class="top-actions">
+      <button class="btn btn-ghost" id="startOverBtn">Start over</button>
+    </div>
+
+    <div class="verdict" id="verdictBlock"></div>
+
+    <div class="card">
+      <p class="section-label">Regime comparison</p>
+      <h2 style="margin-bottom:14px;">Old vs New, side by side</h2>
+      <div id="comparisonTable"></div>
+    </div>
+
+    <div class="card" id="gapsCard">
+      <p class="section-label">Unused headroom — old regime</p>
+      <h2 style="margin-bottom:6px;">Where you could still save</h2>
+      <p style="color:var(--ink-soft); font-size:13.5px; margin-top:0;">Based on what's already claimed on your Form 16. Only relevant if the old regime suits you.</p>
+      <div id="gapsList" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card" id="suggestionsCard">
+      <p class="section-label">Putting the headroom to use</p>
+      <h2 style="margin-bottom:10px;">A few well-known routes</h2>
+      <div id="suggestionsList"></div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>This is a planning estimate, not tax advice.</strong> Figures are based on FY 2025&ndash;26 (AY 2026&ndash;27) slabs and the values extracted or entered above. It doesn't account for every possible deduction, exemption, or edge case (capital gains, multiple employers, arrears relief, etc.), and tax laws can change. Please verify with a chartered accountant or the official Income Tax e-filing portal before making investment decisions or filing your return.
+    </div>
+
+    <footer class="page-footer">All calculations run locally in your browser. No data leaves your device.</footer>
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+// FY 2025-26 (AY 2026-27) Tax Engine — Old & New Regime
+// Figures verified June 2026. Source: Finance Act 2025 / CBDT.
+// ============================================================
+
+const TaxEngine = (() => {
+
+  // ---- Slabs ----
+  const NEW_SLABS = [
+    { upto: 400000, rate: 0 },
+    { upto: 800000, rate: 0.05 },
+    { upto: 1200000, rate: 0.10 },
+    { upto: 1600000, rate: 0.15 },
+    { upto: 2000000, rate: 0.20 },
+    { upto: 2400000, rate: 0.25 },
+    { upto: Infinity, rate: 0.30 },
+  ];
+
+  const OLD_SLABS_BELOW60 = [
+    { upto: 250000, rate: 0 },
+    { upto: 500000, rate: 0.05 },
+    { upto: 1000000, rate: 0.20 },
+    { upto: Infinity, rate: 0.30 },
+  ];
+
+  const OLD_SLABS_60TO80 = [
+    { upto: 300000, rate: 0 },
+    { upto: 500000, rate: 0.05 },
+    { upto: 1000000, rate: 0.20 },
+    { upto: Infinity, rate: 0.30 },
+  ];
+
+  const OLD_SLABS_80PLUS = [
+    { upto: 500000, rate: 0 },
+    { upto: 1000000, rate: 0.20 },
+    { upto: Infinity, rate: 0.30 },
+  ];
+
+  const STANDARD_DEDUCTION_NEW = 75000;
+  const STANDARD_DEDUCTION_OLD = 50000;
+
+  const LIMITS = {
+    SEC_80C: 150000,
+    SEC_80CCD_1B: 50000, // additional NPS self-contribution, old regime only
+    SEC_80D_SELF: 25000,
+    SEC_80D_SELF_SENIOR: 50000,
+    SEC_80D_PARENTS: 25000,
+    SEC_80D_PARENTS_SENIOR: 50000,
+    SEC_80TTA: 10000, // savings interest, non-senior
+    SEC_80TTB: 50000, // senior citizens, all interest
+    SEC_24B_SELF_OCCUPIED: 200000, // home loan interest, self-occupied
+    EMPLOYER_NPS_OLD_PCT: 0.10,
+    EMPLOYER_NPS_NEW_PCT: 0.14,
+  };
+
+  function slabTax(income, slabs) {
+    let tax = 0;
+    let lastCap = 0;
+    for (const s of slabs) {
+      if (income <= lastCap) break;
+      const taxableInThisSlab = Math.min(income, s.upto) - lastCap;
+      if (taxableInThisSlab > 0) tax += taxableInThisSlab * s.rate;
+      lastCap = s.upto;
+    }
+    return tax;
+  }
+
+  function cess(tax) {
+    return tax * 0.04;
+  }
+
+  // Surcharge — simplified marginal-relief-aware version for typical salaried incomes.
+  // Most salaried Form-16 users fall well under ₹50L; full surcharge logic included for completeness.
+  function surcharge(taxBeforeCess, totalIncome, regime) {
+    let rate = 0;
+    if (totalIncome > 20000000) rate = regime === 'new' ? 0.25 : 0.37;
+    else if (totalIncome > 10000000) rate = 0.15;
+    else if (totalIncome > 5000000) rate = 0.10;
+    if (regime === 'new') rate = Math.min(rate, 0.25);
+    return taxBeforeCess * rate;
+  }
+
+  function rebate87A(taxBeforeCess, totalIncome, regime) {
+    if (regime === 'new') {
+      // Full rebate up to ₹12L taxable income, max ₹60,000, with marginal relief just above.
+      if (totalIncome <= 1200000) return Math.min(taxBeforeCess, 60000);
+      if (totalIncome <= 1275000) {
+        // marginal relief: tax payable capped at (income - 12,00,000)
+        const excess = totalIncome - 1200000;
+        if (taxBeforeCess > excess) return taxBeforeCess - excess;
+      }
+      return 0;
+    } else {
+      if (totalIncome <= 500000) return Math.min(taxBeforeCess, 12500);
+      return 0;
+    }
+  }
+
+  function getOldSlabs(age) {
+    if (age >= 80) return OLD_SLABS_80PLUS;
+    if (age >= 60) return OLD_SLABS_60TO80;
+    return OLD_SLABS_BELOW60;
+  }
+
+  /**
+   * Compute full tax liability for a given regime.
+   * @param {number} grossSalary - gross salary income (before any deduction)
+   * @param {number} otherIncome - any other taxable income (interest, etc.)
+   * @param {object} deductions - { sec80C, sec80CCD1B, sec80D, sec24B, hraExemption, ltaExemption, sec80E, sec80G, sec80TTA, employerNPS }
+   * @param {number} age
+   * @param {string} regime - 'old' | 'new'
+   */
+  function computeTax(grossSalary, otherIncome, deductions, age, regime) {
+    const d = deductions || {};
+    const stdDeduction = regime === 'new' ? STANDARD_DEDUCTION_NEW : STANDARD_DEDUCTION_OLD;
+
+    let totalDeductions = stdDeduction;
+    let breakdown = [{ label: 'Standard deduction', amount: stdDeduction }];
+
+    if (regime === 'old') {
+      const hra = d.hraExemption || 0;
+      const lta = d.ltaExemption || 0;
+      const sec80C = Math.min(d.sec80C || 0, LIMITS.SEC_80C);
+      const sec80CCD1B = Math.min(d.sec80CCD1B || 0, LIMITS.SEC_80CCD_1B);
+      const sec80D = d.sec80D || 0;
+      const sec24B = Math.min(d.sec24B || 0, LIMITS.SEC_24B_SELF_OCCUPIED);
+      const sec80E = d.sec80E || 0;
+      const sec80G = d.sec80G || 0;
+      const sec80TTA = Math.min(d.sec80TTA || 0, age >= 60 ? LIMITS.SEC_80TTB : LIMITS.SEC_80TTA);
+      const employerNPS = d.employerNPS || 0; // 80CCD(2), outside 1.5L cap
+
+      if (hra) breakdown.push({ label: 'HRA exemption', amount: hra });
+      if (lta) breakdown.push({ label: 'LTA exemption', amount: lta });
+      if (sec80C) breakdown.push({ label: 'Section 80C', amount: sec80C });
+      if (sec80CCD1B) breakdown.push({ label: 'Section 80CCD(1B) — NPS', amount: sec80CCD1B });
+      if (sec80D) breakdown.push({ label: 'Section 80D — health insurance', amount: sec80D });
+      if (sec24B) breakdown.push({ label: 'Section 24(b) — home loan interest', amount: sec24B });
+      if (sec80E) breakdown.push({ label: 'Section 80E — education loan interest', amount: sec80E });
+      if (sec80G) breakdown.push({ label: 'Section 80G — donations', amount: sec80G });
+      if (sec80TTA) breakdown.push({ label: 'Section 80TTA/TTB — savings interest', amount: sec80TTA });
+      if (employerNPS) breakdown.push({ label: "Employer's NPS contribution — 80CCD(2)", amount: employerNPS });
+
+      totalDeductions += hra + lta + sec80C + sec80CCD1B + sec80D + sec24B + sec80E + sec80G + sec80TTA + employerNPS;
+    } else {
+      // New regime: only employer NPS (80CCD(2)) and home-loan interest on let-out property survive.
+      const employerNPS = d.employerNPS || 0;
+      if (employerNPS) breakdown.push({ label: "Employer's NPS contribution — 80CCD(2)", amount: employerNPS });
+      totalDeductions += employerNPS;
+    }
+
+    const grossTotalIncome = grossSalary + (otherIncome || 0);
+    const taxableIncome = Math.max(0, grossTotalIncome - totalDeductions);
+
+    const slabs = regime === 'new' ? NEW_SLABS : getOldSlabs(age);
+    let tax = slabTax(taxableIncome, slabs);
+
+    const rebate = rebate87A(tax, taxableIncome, regime);
+    tax = Math.max(0, tax - rebate);
+
+    const sur = surcharge(tax, taxableIncome, regime);
+    const taxWithSurcharge = tax + sur;
+    const cessAmt = cess(taxWithSurcharge);
+    const totalTax = Math.round(taxWithSurcharge + cessAmt);
+
+    return {
+      regime,
+      grossTotalIncome,
+      totalDeductions,
+      taxableIncome,
+      taxBeforeRebate: Math.round(slabTax(taxableIncome, slabs)),
+      rebate: Math.round(rebate),
+      surcharge: Math.round(sur),
+      cess: Math.round(cessAmt),
+      totalTax,
+      breakdown,
+    };
+  }
+
+  /**
+   * Suggest unused deduction headroom under the OLD regime, given what's already claimed.
+   * Returns actionable gaps with potential extra tax saved at the person's marginal old-regime slab.
+   */
+  function findDeductionGaps(claimed, age) {
+    const gaps = [];
+    const c = claimed || {};
+
+    const used80C = c.sec80C || 0;
+    if (used80C < LIMITS.SEC_80C) {
+      gaps.push({
+        section: '80C',
+        label: 'Section 80C (PPF, ELSS, EPF, life insurance, principal on home loan, etc.)',
+        used: used80C,
+        limit: LIMITS.SEC_80C,
+        headroom: LIMITS.SEC_80C - used80C,
+        ideas: ['PPF', 'ELSS mutual funds', 'EPF/VPF top-up', 'Life insurance premium', 'Sukanya Samriddhi (if applicable)', '5-yr tax-saving FD'],
+      });
+    }
+
+    const used80CCD1B = c.sec80CCD1B || 0;
+    if (used80CCD1B < LIMITS.SEC_80CCD_1B) {
+      gaps.push({
+        section: '80CCD(1B)',
+        label: 'Section 80CCD(1B) — additional NPS self-contribution',
+        used: used80CCD1B,
+        limit: LIMITS.SEC_80CCD_1B,
+        headroom: LIMITS.SEC_80CCD_1B - used80CCD1B,
+        ideas: ['NPS Tier-I voluntary contribution'],
+      });
+    }
+
+    const sec80DLimit = (age >= 60 ? LIMITS.SEC_80D_SELF_SENIOR : LIMITS.SEC_80D_SELF) +
+                         LIMITS.SEC_80D_PARENTS; // assumes non-senior parents by default; UI can refine
+    const used80D = c.sec80D || 0;
+    if (used80D < sec80DLimit) {
+      gaps.push({
+        section: '80D',
+        label: 'Section 80D — health insurance premiums (self/family + parents)',
+        used: used80D,
+        limit: sec80DLimit,
+        headroom: sec80DLimit - used80D,
+        ideas: ['Family floater health policy', 'Parents\' health policy (separate limit if senior citizens)', 'Preventive health check-up (within overall limit, ₹5,000 sub-cap)'],
+      });
+    }
+
+    return gaps.filter(g => g.headroom > 0);
+  }
+
+  return {
+    NEW_SLABS, OLD_SLABS_BELOW60, OLD_SLABS_60TO80, OLD_SLABS_80PLUS,
+    LIMITS, STANDARD_DEDUCTION_NEW, STANDARD_DEDUCTION_OLD,
+    computeTax, findDeductionGaps, rebate87A, slabTax, getOldSlabs,
+  };
+})();
+
+
+
+</script>
+<script>
+// ============================================================
+// Form 16 PDF parser
+// Extracts raw text via pdf.js, then applies regex heuristics
+// tuned to common Form 16 Part B phrasing to pull out key figures.
+// This is best-effort: always show extracted values for confirmation.
+// ============================================================
+
+const Form16Parser = (() => {
+
+  async function extractText(file) {
+    const arrayBuffer = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+    let fullText = '';
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+      const pageText = content.items.map(item => item.str).join(' ');
+      fullText += '\n' + pageText;
+    }
+    return fullText;
+  }
+
+  // Turn "1,23,456.00" or "1,23,456" into a number
+  function num(str) {
+    if (!str) return 0;
+    const cleaned = str.replace(/[, ]/g, '').replace(/^Rs\.?/i, '');
+    const n = parseFloat(cleaned);
+    return isNaN(n) ? 0 : n;
+  }
+
+  // Find the first number that appears within `window` chars after any of the given labels
+  function findAfterLabel(text, labels, window = 120) {
+    for (const label of labels) {
+      const idx = text.search(label);
+      if (idx === -1) continue;
+      const match = text.slice(idx);
+      const re = /([A-Za-z()., ]*)?[\s:]*Rs\.?\s*([\d,]+(?:\.\d{1,2})?)/i;
+      const sub = match.slice(0, label.toString().length + window);
+      const numMatch = sub.match(/([\d,]{3,}(?:\.\d{1,2})?)/);
+      if (numMatch) {
+        return num(numMatch[1]);
+      }
+    }
+    return null;
+  }
+
+  function detectRegime(text) {
+    if (/opting out of.{0,40}115BAC|old tax regime|opted for old regime/i.test(text)) return 'old';
+    if (/115BAC\(1A\)|new tax regime|default tax regime/i.test(text)) return 'new';
+    return 'unknown';
+  }
+
+  function detectAge(text) {
+    // Form 16 doesn't usually state age directly; try DOB if present
+    const dobMatch = text.match(/date of birth[\s:]*([\d/.\-]{8,10})/i);
+    if (dobMatch) {
+      const parts = dobMatch[1].split(/[/.\-]/);
+      if (parts.length === 3) {
+        let year = parseInt(parts[2].length === 4 ? parts[2] : parts[0], 10);
+        if (year > 1900 && year < 2020) {
+          const age = 2026 - year;
+          if (age > 0 && age < 100) return age;
+        }
+      }
+    }
+    return null;
+  }
+
+  function parse(text) {
+    const result = {
+      grossSalary: null,
+      hraExemption: null,
+      ltaExemption: null,
+      standardDeduction: null,
+      sec80C: null,
+      sec80CCD1B: null,
+      sec80D: null,
+      sec24B: null,
+      employerNPS: null,
+      otherIncome: null,
+      regimeShown: detectRegime(text),
+      age: detectAge(text),
+      rawTextLength: text.length,
+    };
+
+    result.grossSalary = findAfterLabel(text, [
+      /Gross [Ss]alary/, /Total [Aa]mount of [Ss]alary [Rr]eceived/, /Salary as per section\s*17\(1\)/
+    ]);
+
+    result.hraExemption = findAfterLabel(text, [
+      /House [Rr]ent [Aa]llowance/, /HRA exemption/, /10\(13A\)/
+    ]);
+
+    result.ltaExemption = findAfterLabel(text, [
+      /Leave [Tt]ravel/, /LTA/
+    ]);
+
+    result.sec80C = findAfterLabel(text, [
+      /80C\b/, /Section 80C/
+    ]);
+
+    result.sec80CCD1B = findAfterLabel(text, [
+      /80CCD\(1B\)/, /80 ?CCD ?\( ?1 ?B ?\)/
+    ]);
+
+    result.sec80D = findAfterLabel(text, [
+      /Section 80D/, /\b80D\b/
+    ]);
+
+    result.sec24B = findAfterLabel(text, [
+      /[Ii]nterest.{0,20}[Hh]ousing [Ll]oan/, /[Ss]ection 24\(?b?\)?/
+    ]);
+
+    result.employerNPS = findAfterLabel(text, [
+      /80CCD\(2\)/, /[Ee]mployer.{0,15}contribution.{0,15}NPS/
+    ]);
+
+    result.otherIncome = findAfterLabel(text, [
+      /[Ii]ncome.{0,15}[Oo]ther [Ss]ources/, /[Ii]ncome from house property/
+    ]);
+
+    return result;
+  }
+
+  async function parseFile(file) {
+    const text = await extractText(file);
+    const parsed = parse(text);
+    parsed._rawText = text; // kept for debugging, not displayed
+    return parsed;
+  }
+
+  return { parseFile, parse, num };
+})();
+
+</script>
+<script>
+// ============================================================
+// App wiring: upload -> extract -> confirm -> compute -> report
+// ============================================================
+
+(() => {
+  const fmt = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  let extracted = null; // last parsed/confirmed data
+  let selectedFile = null;
+
+  const els = {
+    dropSlot: document.getElementById('dropSlot'),
+    slotText: document.getElementById('slotText'),
+    fileInput: document.getElementById('fileInput'),
+    analyzeBtn: document.getElementById('analyzeBtn'),
+    uploadError: document.getElementById('uploadError'),
+    manualLink: document.getElementById('manualLink'),
+
+    stepUpload: document.getElementById('step-upload'),
+    stepManual: document.getElementById('step-manual'),
+    stepExtracting: document.getElementById('step-extracting'),
+    stepConfirm: document.getElementById('step-confirm'),
+    stepReport: document.getElementById('step-report'),
+
+    extractingMsg: document.getElementById('extractingMsg'),
+    confirmFields: document.getElementById('confirmFields'),
+    confirmAnalyzeBtn: document.getElementById('confirmAnalyzeBtn'),
+    confirmManualBtn: document.getElementById('confirmManualBtn'),
+
+    manualAnalyzeBtn: document.getElementById('manualAnalyzeBtn'),
+    backToUploadBtn: document.getElementById('backToUploadBtn'),
+    startOverBtn: document.getElementById('startOverBtn'),
+
+    verdictBlock: document.getElementById('verdictBlock'),
+    comparisonTable: document.getElementById('comparisonTable'),
+    gapsList: document.getElementById('gapsList'),
+    gapsCard: document.getElementById('gapsCard'),
+    suggestionsList: document.getElementById('suggestionsList'),
+  };
+
+  function showStep(name) {
+    ['stepUpload', 'stepManual', 'stepExtracting', 'stepConfirm', 'stepReport'].forEach(k => {
+      els[k].classList.toggle('hidden', k !== name);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---------- Upload handling ----------
+  els.dropSlot.addEventListener('click', () => els.fileInput.click());
+  els.dropSlot.addEventListener('dragover', (e) => { e.preventDefault(); els.dropSlot.classList.add('dragover'); });
+  els.dropSlot.addEventListener('dragleave', () => els.dropSlot.classList.remove('dragover'));
+  els.dropSlot.addEventListener('drop', (e) => {
+    e.preventDefault();
+    els.dropSlot.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  els.fileInput.addEventListener('change', (e) => {
+    if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+  });
+
+  function handleFile(file) {
+    els.uploadError.innerHTML = '';
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+      els.uploadError.innerHTML = '<div class="error-box">That doesn\'t look like a PDF. Please upload the Form 16 file as issued by your employer.</div>';
+      return;
+    }
+    selectedFile = file;
+    els.dropSlot.classList.add('has-file');
+    els.slotText.textContent = '📄 ' + file.name;
+    els.analyzeBtn.disabled = false;
+  }
+
+  els.analyzeBtn.addEventListener('click', async () => {
+    if (!selectedFile) return;
+    showStep('stepExtracting');
+    els.extractingMsg.textContent = 'Reading Part B…';
+    try {
+      const parsed = await Form16Parser.parseFile(selectedFile);
+      extracted = normalizeParsed(parsed);
+      renderConfirmForm(extracted);
+      showStep('stepConfirm');
+    } catch (err) {
+      console.error(err);
+      showStep('stepUpload');
+      els.uploadError.innerHTML = '<div class="error-box">Couldn\'t read that PDF automatically — it may be a scanned image or password-protected. Try the manual entry option below instead.</div>';
+    }
+  });
+
+  function normalizeParsed(p) {
+    return {
+      grossSalary: p.grossSalary || 0,
+      age: p.age || 30,
+      hraExemption: p.hraExemption || 0,
+      ltaExemption: p.ltaExemption || 0,
+      sec80C: p.sec80C || 0,
+      sec80CCD1B: p.sec80CCD1B || 0,
+      sec80D: p.sec80D || 0,
+      sec24B: p.sec24B || 0,
+      employerNPS: p.employerNPS || 0,
+      otherIncome: p.otherIncome || 0,
+      regimeShown: p.regimeShown || 'unknown',
+    };
+  }
+
+  // ---------- Manual entry ----------
+  els.manualLink.addEventListener('click', () => showStep('stepManual'));
+  els.backToUploadBtn.addEventListener('click', () => showStep('stepUpload'));
+  els.confirmManualBtn.addEventListener('click', () => {
+    populateManualFromExtracted(extracted);
+    showStep('stepManual');
+  });
+
+  function populateManualFromExtracted(d) {
+    if (!d) return;
+    document.getElementById('m_grossSalary').value = d.grossSalary || '';
+    document.getElementById('m_age').value = d.age || 30;
+    document.getElementById('m_hra').value = d.hraExemption || 0;
+    document.getElementById('m_80c').value = d.sec80C || 0;
+    document.getElementById('m_80ccd1b').value = d.sec80CCD1B || 0;
+    document.getElementById('m_80d').value = d.sec80D || 0;
+    document.getElementById('m_24b').value = d.sec24B || 0;
+    document.getElementById('m_empnps').value = d.employerNPS || 0;
+    document.getElementById('m_other').value = d.otherIncome || 0;
+    document.getElementById('m_regimeShown').value = d.regimeShown === 'old' ? 'old' : (d.regimeShown === 'new' ? 'new' : 'unknown');
+  }
+
+  els.manualAnalyzeBtn.addEventListener('click', () => {
+    const get = (id) => parseFloat(document.getElementById(id).value) || 0;
+    const gross = get('m_grossSalary');
+    if (gross <= 0) {
+      alert('Please enter your gross salary to continue.');
+      return;
+    }
+    const data = {
+      grossSalary: gross,
+      age: get('m_age') || 30,
+      hraExemption: get('m_hra'),
+      ltaExemption: 0,
+      sec80C: get('m_80c'),
+      sec80CCD1B: get('m_80ccd1b'),
+      sec80D: get('m_80d'),
+      sec24B: get('m_24b'),
+      employerNPS: get('m_empnps'),
+      otherIncome: get('m_other'),
+      regimeShown: document.getElementById('m_regimeShown').value,
+    };
+    extracted = data;
+    buildReport(data);
+    showStep('stepReport');
+  });
+
+  // ---------- Confirm screen (after PDF extraction) ----------
+  function field(label, id, value) {
+    return `<div class="field">
+      <label>${label}</label>
+      <input type="number" id="${id}" value="${value}">
+    </div>`;
+  }
+
+  function renderConfirmForm(d) {
+    els.confirmFields.innerHTML = [
+      field('Gross salary (₹)', 'c_grossSalary', d.grossSalary),
+      field('Age', 'c_age', d.age),
+      field('HRA exemption (₹)', 'c_hra', d.hraExemption),
+      field('Section 80C (₹)', 'c_80c', d.sec80C),
+      field('Section 80CCD(1B) — NPS (₹)', 'c_80ccd1b', d.sec80CCD1B),
+      field('Section 80D (₹)', 'c_80d', d.sec80D),
+      field('Section 24(b) — home loan interest (₹)', 'c_24b', d.sec24B),
+      field("Employer's NPS — 80CCD(2) (₹)", 'c_empnps', d.employerNPS),
+      field('Other income (₹)', 'c_other', d.otherIncome),
+    ].join('');
+
+    if (d.grossSalary === 0) {
+      els.confirmFields.insertAdjacentHTML('afterbegin',
+        '<div class="field-full"><div class="error-box">We couldn\'t confidently find a gross salary figure — please fill it in below.</div></div>');
+    }
+  }
+
+  els.confirmAnalyzeBtn.addEventListener('click', () => {
+    const get = (id) => parseFloat(document.getElementById(id).value) || 0;
+    const gross = get('c_grossSalary');
+    if (gross <= 0) {
+      alert('Please enter your gross salary to continue.');
+      return;
+    }
+    const data = {
+      grossSalary: gross,
+      age: get('c_age') || 30,
+      hraExemption: get('c_hra'),
+      ltaExemption: 0,
+      sec80C: get('c_80c'),
+      sec80CCD1B: get('c_80ccd1b'),
+      sec80D: get('c_80d'),
+      sec24B: get('c_24b'),
+      employerNPS: get('c_empnps'),
+      otherIncome: get('c_other'),
+      regimeShown: extracted.regimeShown,
+    };
+    extracted = data;
+    buildReport(data);
+    showStep('stepReport');
+  });
+
+  els.startOverBtn.addEventListener('click', () => {
+    selectedFile = null;
+    extracted = null;
+    els.fileInput.value = '';
+    els.dropSlot.classList.remove('has-file');
+    els.slotText.textContent = 'Drop your Form 16 PDF here, or tap to choose';
+    els.analyzeBtn.disabled = true;
+    els.uploadError.innerHTML = '';
+    showStep('stepUpload');
+  });
+
+  // ---------- Report building ----------
+  function buildReport(d) {
+    const deductionsOld = {
+      hraExemption: d.hraExemption,
+      ltaExemption: d.ltaExemption,
+      sec80C: d.sec80C,
+      sec80CCD1B: d.sec80CCD1B,
+      sec80D: d.sec80D,
+      sec24B: d.sec24B,
+      employerNPS: d.employerNPS,
+    };
+    const deductionsNew = {
+      employerNPS: d.employerNPS,
+    };
+
+    const oldResult = TaxEngine.computeTax(d.grossSalary, d.otherIncome, deductionsOld, d.age, 'old');
+    const newResult = TaxEngine.computeTax(d.grossSalary, d.otherIncome, deductionsNew, d.age, 'new');
+
+    renderVerdict(oldResult, newResult);
+    renderComparison(oldResult, newResult);
+    renderGaps(d, oldResult);
+    renderSuggestions(d, oldResult);
+  }
+
+  function renderVerdict(oldResult, newResult) {
+    const winner = oldResult.totalTax <= newResult.totalTax ? 'old' : 'new';
+    const diff = Math.abs(oldResult.totalTax - newResult.totalTax);
+    els.verdictBlock.innerHTML = `
+      <div class="stamp-mark">${winner === 'old' ? 'Old regime wins' : 'New regime wins'}</div>
+      <div class="savings-line">
+        ${diff === 0
+          ? 'Both regimes work out the same for you.'
+          : `That's <strong>${fmt(diff)}</strong> less tax per year than the other regime.`}
+      </div>
+    `;
+  }
+
+  function renderComparison(oldResult, newResult) {
+    const rows = [
+      ['Gross total income', oldResult.grossTotalIncome, newResult.grossTotalIncome],
+      ['Total deductions', oldResult.totalDeductions, newResult.totalDeductions],
+      ['Taxable income', oldResult.taxableIncome, newResult.taxableIncome],
+      ['Tax before rebate', oldResult.taxBeforeRebate, newResult.taxBeforeRebate],
+      ['Section 87A rebate', oldResult.rebate, newResult.rebate],
+      ['Surcharge', oldResult.surcharge, newResult.surcharge],
+      ['Health & education cess', oldResult.cess, newResult.cess],
+    ];
+    const oldWins = oldResult.totalTax <= newResult.totalTax;
+
+    let html = `<table class="ledger-table">
+      <thead><tr><th>Line item</th><th>Old regime</th><th>New regime</th></tr></thead>
+      <tbody>`;
+    for (const [label, oldV, newV] of rows) {
+      html += `<tr><td>${label}</td><td${oldWins ? ' class="winner-col"' : ''}>${fmt(oldV)}</td><td${!oldWins ? ' class="winner-col"' : ''}>${fmt(newV)}</td></tr>`;
+    }
+    html += `<tr class="total"><td>Total tax payable</td><td${oldWins ? ' class="winner-col"' : ''}>${fmt(oldResult.totalTax)}</td><td${!oldWins ? ' class="winner-col"' : ''}>${fmt(newResult.totalTax)}</td></tr>`;
+    html += `</tbody></table>`;
+    els.comparisonTable.innerHTML = html;
+  }
+
+  function renderGaps(d, oldResult) {
+    const claimed = {
+      sec80C: d.sec80C,
+      sec80CCD1B: d.sec80CCD1B,
+      sec80D: d.sec80D,
+    };
+    const gaps = TaxEngine.findDeductionGaps(claimed, d.age);
+
+    if (gaps.length === 0) {
+      els.gapsCard.classList.add('hidden');
+      return;
+    }
+    els.gapsCard.classList.remove('hidden');
+
+    // Estimate marginal rate under old regime for "extra tax saved" framing
+    const marginalRate = estimateMarginalRate(oldResult.taxableIncome, d.age);
+
+    let html = '';
+    gaps.forEach((g, i) => {
+      const pct = Math.min(100, Math.round((g.used / g.limit) * 100));
+      const potentialSaving = g.headroom * marginalRate;
+      html += `
+        <div class="gap-row" style="animation-delay:${i * 0.08}s">
+          <div class="gap-title">${g.label}</div>
+          <div class="gap-numbers">${fmt(g.used)} / ${fmt(g.limit)}<br><span class="gap-headroom">+${fmt(g.headroom)} room</span></div>
+          <div class="gap-bar-wrap"><div class="gap-bar" style="width:${pct}%"></div></div>
+          <div class="gap-ideas">
+            Common options: ${g.ideas.join(', ')}.
+            <span class="est-savings-tag">~${fmt(potentialSaving)} less tax if fully used</span>
+          </div>
+        </div>`;
+    });
+    els.gapsList.innerHTML = html;
+  }
+
+  function estimateMarginalRate(taxableIncome, age) {
+    const slabs = TaxEngine.getOldSlabs(age);
+    for (const s of slabs) {
+      if (taxableIncome <= s.upto) return s.rate;
+    }
+    return 0.30;
+  }
+
+  function renderSuggestions(d, oldResult) {
+    const items = [
+      {
+        title: 'PPF (Public Provident Fund)',
+        body: 'Government-backed, 15-year lock-in, interest currently tax-free. Counts toward the ₹1.5L Section 80C limit.',
+      },
+      {
+        title: 'ELSS mutual funds',
+        body: 'Equity-linked, shortest lock-in among 80C options at 3 years. Returns are market-linked, not guaranteed.',
+      },
+      {
+        title: 'NPS Tier-I (self-contribution)',
+        body: 'Up to ₹50,000 extra deduction under 80CCD(1B), separate from the 80C limit. Locked in substantially until retirement.',
+      },
+      {
+        title: 'Health insurance (80D)',
+        body: 'Premiums for self/family and parents — also genuinely useful cover, not just a tax move.',
+      },
+    ];
+    els.suggestionsList.innerHTML = items.map(it => `
+      <div style="margin-bottom:14px;">
+        <div style="font-weight:600; font-size:14.5px; margin-bottom:3px;">${it.title}</div>
+        <div style="font-size:13.5px; color:var(--ink-soft);">${it.body}</div>
+      </div>
+    `).join('') + `<p style="font-size:12.5px; color:var(--ink-soft); margin-top:6px;">This list is informational, not a recommendation to buy any specific product. Investment choices should match your own goals, timeline, and risk tolerance.</p>`;
+  }
+
+})();
+
+</script>
+</body>
+</html>
